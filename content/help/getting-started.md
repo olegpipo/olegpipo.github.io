@@ -2,14 +2,14 @@
 title: "Getting Started"
 description: "Create your first PanicVault vault, open an existing .kdbx file, set a default vault, and choose a strong master password."
 date: 2026-07-14
-lastmod: 2026-11-03
+lastmod: 2026-12-12
 draft: false
 silo: "User Manual"
 helpgroup: "Getting Started"
 weight: 10
 ---
 
-This page walks you through your first minutes with PanicVault: the home screen, creating a new vault, opening a .kdbx file you already have, keeping it safe alongside the apps and sync tools that also change it, and picking a master password that will actually protect it.
+This page walks you through your first minutes with PanicVault: the home screen, creating a new vault, opening a .kdbx file you already have, keeping it safe alongside the apps and sync tools that also change it, finding where its file is kept, picking a master password that will actually protect it, and searching the manual inside the app.
 
 ## The Home Screen
 
@@ -19,7 +19,7 @@ From here you can:
 
 - Tap a vault card to open and unlock it
 - Tap the "+" card to create or import a vault
-- Long-press a vault card to set it as default or delete it
+- Long-press a vault card (right-click on Mac) to set it as default or delete it — on Mac also to show its file in the Finder
 - Tap the gear icon to open Settings (on Mac you can also choose **PanicVault > Settings...** or press **Cmd+,** at any time, even with a vault open)
 
 ## Default Vault
@@ -33,7 +33,7 @@ You can designate one vault as your default vault. Long-press a vault card on th
 3. Enter a name for your vault (for example, "Personal" or "Work")
 4. Choose a strong master password and confirm it — a strength meter shows you how strong your password is
 5. Choose a storage location:
-   - **Local** — the vault is stored on your device only
+   - **Local** — the vault is stored on your device only, as a .kdbx file in PanicVault's own folder (see [Finding Your Vault File](#finding-your-vault-file))
    - **iCloud Drive** — the vault is synced via iCloud Drive across your Apple devices (requires iCloud sign-in in system settings)
    - **Google Drive** — the vault is stored locally and synced to your Google Drive (you must sign in to Google first in Settings)
 6. For iCloud Drive, you can optionally choose a folder within your iCloud Drive using the folder picker. You can also create new folders from the picker.
@@ -104,6 +104,32 @@ Syncthing and Dropbox sometimes keep a separate copy of the file when two device
 
 If unlocking says the vault file **was moved into a sync tool's versions folder or the Trash**, the sync tool has put the old file aside (Syncthing into `.stversions`) and nothing is at its place yet: wait for the sync to finish, or select the file again with **Open Existing Vault**.
 
+## Finding Your Vault File
+
+Each vault is a single .kdbx file. Where that file is depends on how the vault was added. With the vault unlocked, **Database Settings > Database Info** shows the file's name and its **Location** (see [Database Info](/help/vault-settings/#database-info)).
+
+- **Local vault on a Mac** — the file is in PanicVault's own folder. Because PanicVault runs in the macOS App Sandbox, that folder is inside the hidden Library folder of your home folder:
+
+  `~/Library/Containers/com.pms.PanicVault/Data/Documents/`
+
+  The quickest way there is **Show in Finder**: right-click the vault's card on the home screen and choose **Show in Finder**, or, with the vault unlocked, choose **Vault > Show in Finder** in the menu bar or click **Show in Finder** in Database Settings. A Finder window opens with the file selected. To go there yourself, choose **Go > Go to Folder...** in the Finder (**Cmd+Shift+G**), paste the path above and press Return; the Finder shows the `com.pms.PanicVault` folder as **PanicVault**. The file is named after the vault when it was created, such as `Personal.kdbx` — or `Personal 2.kdbx` when a file of that name was already there.
+- **Local vault on iPhone or iPad** — the file is kept inside PanicVault, where only PanicVault can reach it: there is no "On My iPhone > PanicVault" folder in the Files app, and the vault does not appear in the Finder's file sharing when the device is connected to a Mac. To get a copy of the file, use **Export Vault** (see [Exporting Your Vault](/help/vault-settings/#exporting-your-vault)).
+- **iCloud Drive vault** — a vault created on iCloud Drive is in the **PanicVault** folder of your iCloud Drive (or the subfolder you chose), which you can open in the Files app and in the Finder. See [iCloud Drive and the Files App](/help/icloud-drive-sync/#icloud-drive-and-the-files-app). On Mac, **Show in Finder** works for it too.
+- **A vault you opened from elsewhere** — with **Open Existing Vault**, from the Files app or with a double-click in the Finder — is used where it is: the file stays in the folder you opened it from, and PanicVault saves to it there. Database Info shows that folder, and on Mac **Show in Finder** opens it.
+- **Google Drive vault** — the vault is the file in your Google Drive. PanicVault keeps a working copy of it inside its own folder, so the vault opens offline, and keeps that copy in step with Google Drive. The copy is not meant to be opened, edited or moved, so **Show in Finder** is not offered for a Google Drive vault. For a .kdbx of it, use **Export Vault** or download the file from Google Drive.
+
+{{< callout type="warning" >}}
+Don't move, rename or delete a vault's file in PanicVault's folder. PanicVault may then no longer find the vault and says **Vault file not found.** when you unlock it. To keep a vault somewhere else, follow the steps below instead.
+{{< /callout >}}
+
+**Keeping a vault in a folder of your choice.** PanicVault works with a file you open where it already is, so to keep a vault in a folder you choose — your Documents folder, a Dropbox folder, an external drive:
+
+1. Unlock the vault and use **Export Vault** to save a copy in that folder
+2. On the home screen, tap the "+" card, choose **Open Existing Vault** and select the exported file. It appears as a new vault card, and PanicVault uses that file where it is from now on
+3. Unlock the new card to check that it opens, then remove the old card: long-press it (right-click on Mac), choose **Delete**, then **Remove from App** — or **Delete File Too** if you no longer want the old file
+
+Until you remove one of them, both cards may carry the same name; the **Location** in Database Info tells them apart. Settings that belong to a card — the default-vault star, Face ID / Touch ID unlock, a remembered key file — start afresh on the new one.
+
 ## Choosing a Strong Master Password
 
 Your master password is the single key that protects all your other passwords. Choose it carefully:
@@ -117,3 +143,9 @@ Your master password is the single key that protects all your other passwords. C
 {{< callout type="tip" >}}
 You can use PanicVault's built-in [password generator](/help/password-generator/) to create a strong passphrase for your master password. Write it down and store it somewhere physically safe until you have it memorized.
 {{< /callout >}}
+
+## Searching This Manual
+
+This manual is also built into PanicVault: it opens from **Settings > Help**, and on Mac also from **Help > PanicVault Help** (**Cmd+?**). To find a topic there, type a word or two in its **Search Help** field; on Mac, press **Cmd+F** to jump to the field.
+
+The results list every section that contains all the words you typed, in any order, with the matching words in bold and the chapter each section belongs to. Sections whose title matches come first. Upper and lower case and accents don't matter, and the start of a word is enough: "yubi" finds every section about YubiKeys. Tap a result to jump to that section of the manual.

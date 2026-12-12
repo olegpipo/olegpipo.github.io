@@ -2,7 +2,7 @@
 title: "Vault Settings"
 description: "Per-vault settings in PanicVault: database info, default username, entry history limits, Recycle Bin, changing your master password, and exporting a .kdbx file."
 date: 2026-07-14
-lastmod: 2026-08-27
+lastmod: 2026-12-12
 draft: false
 silo: "User Manual"
 helpgroup: "Settings"
@@ -22,6 +22,11 @@ Read-only information about your vault:
 - **Groups** -- total number of groups
 - **Attachments** -- number of binary attachments in the vault
 - **Custom Icons** -- number of custom icons stored in the vault
+- **File** -- the name of the vault's .kdbx file, which can differ from the vault's name (for example `Personal 2.kdbx`). Not shown for a Google Drive vault
+- **Location** -- where that file is: **On This Mac — PanicVault's folder** for a Local vault on a Mac (**On This iPhone — inside PanicVault** on iPhone and iPad), **iCloud Drive › PanicVault** and any subfolder for an iCloud Drive vault, **Google Drive**, or the folder of a vault you opened from elsewhere (for example `~/Dropbox/Vaults` on Mac). You can select the text to copy it
+- **Show in Finder** (Mac) -- opens a Finder window with the vault's file selected. Not offered for a Google Drive vault
+
+See [Finding Your Vault File](/help/getting-started/#finding-your-vault-file).
 
 ## General Settings
 
@@ -74,3 +79,5 @@ You can export your vault as a .kdbx file at any time:
 The exported file is a standard .kdbx file that can be opened in any compatible KeePass application. See [KeePass Compatibility](/help/keepass-compatibility/) for the list of apps that read the format.
 
 This is the safe export: the file stays encrypted and only your master password opens it. If another app specifically needs a plain-text list instead, see [Exporting Passwords to CSV](/help/exporting-passwords/) — that file is unencrypted and is not a backup.
+
+To find the vault's own file instead of a copy, or to move a vault to a folder of your choice, see [Finding Your Vault File](/help/getting-started/#finding-your-vault-file).

@@ -2,7 +2,7 @@
 title: "Security & Settings"
 description: "Configure PanicVault security: Face ID and Touch ID unlock, lock timeout, clipboard auto-clear, Universal Clipboard, appearance, and memory protection."
 date: 2026-07-14
-lastmod: 2026-09-25
+lastmod: 2026-12-12
 draft: false
 silo: "User Manual"
 helpgroup: "Settings"
@@ -52,6 +52,8 @@ When you copy a password or other sensitive value, PanicVault automatically clea
 - 30 seconds (default)
 - 1 minute
 - Never
+
+It only clears what PanicVault copied. If you copy something else yourself before the time is up — in another app, or in PanicVault, such as an entry's title with **Cmd+C** — that stays on the clipboard. Each new copy from PanicVault starts the countdown again.
 
 ## Universal Clipboard (Continuity)
 

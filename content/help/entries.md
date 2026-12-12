@@ -2,14 +2,14 @@
 title: "Entries (Passwords)"
 description: "Create, edit, and delete PanicVault entries, and use custom fields, tags, expiry dates, history, attachments, icons, and colors."
 date: 2026-07-14
-lastmod: 2026-11-13
+lastmod: 2026-12-12
 draft: false
 silo: "User Manual"
 helpgroup: "Passwords & Entries"
 weight: 30
 ---
 
-Entries are the individual items in your vault — each one stores a username, password, URL, and other details for a single account or service. This page covers everything you can do with an entry, from creating it to attaching files and tracking its history.
+Entries are the individual items in your vault — each one stores a username, password, URL, and other details for a single account or service. This page covers everything you can do with an entry, from creating or duplicating it to attaching files and tracking its history.
 
 ## Creating a New Entry
 
@@ -50,11 +50,34 @@ PanicVault keeps two of those up to date as you use the entry: copying its usern
 
 When you save a change to an entry, PanicVault automatically keeps the previous version in the entry's history, so you can always look back at what the entry looked like before — not just its old passwords.
 
+## Duplicating an Entry
+
+When several accounts share most of their details — the same webmail URL, the same custom fields, the same tags — duplicate an existing entry instead of typing everything again:
+
+- **iOS**: Touch and hold the entry in the list and tap **Duplicate**, or open the entry and choose **Duplicate** from the overflow menu (three dots)
+- **Mac**: Right-click the entry and choose **Duplicate**, choose **Vault > Duplicate Entry**, or press **Cmd+D**. You can also choose **Duplicate** from the overflow menu of the selected entry.
+
+The entry editor opens on the copy, titled "*original title* - Copy". Change what differs — usually the title, username and password — and tap **Save**. Tap **Cancel** to add nothing.
+
+The copy gets the original's username, password, URL, override URL, notes, custom fields (protected ones stay protected), tags, icon, colors, expiry date and auto-type settings. It is saved in the same group as the original unless you pick another one, and it syncs like any new entry.
+
+A few things are not copied, because they belong to the original alone:
+
+- **History** — the copy starts with an empty history
+- **Dates and usage** — the copy's created and modified dates are the moment you save it, and its usage count starts at zero
+- **Passkey** — a passkey is registered by a website for one account, so it stays with the original entry
+- **One-time password (TOTP)** — a one-time password is set up by a website for one account, so it stays with the original entry. If the new account has one, set it up in the copy (see [Setting Up TOTP for an Entry](/help/two-factor-authentication/#setting-up-totp-for-an-entry))
+- **Attachments** — files attached to an entry belong to its account, so they stay with the original entry
+
+{{< callout type="note" >}}
+Entries in the Recycle Bin cannot be duplicated. Move the entry out of the Recycle Bin first, then duplicate it.
+{{< /callout >}}
+
 ## Deleting Entries
 
 Deleted entries are moved to the Recycle Bin, not permanently erased. To delete an entry:
 
-- **iOS**: Swipe left on the entry in the list and tap Delete, or open the entry and choose Delete from the overflow menu
+- **iOS**: Swipe left on the entry in the list and tap Delete (or touch and hold it and tap Delete), or open the entry and choose Delete from the overflow menu
 - **Mac**: Right-click the entry and choose Delete, or use the menu
 
 To permanently delete entries, go to the Recycle Bin group and choose **Empty Recycle Bin**. This erases everything the Recycle Bin holds — including any groups another KeePass app moved there, and everything inside them — and cannot be undone.
@@ -81,7 +104,7 @@ You can add custom fields to any entry for storing extra pieces of information:
 1. Edit the entry
 2. Scroll to the Custom Fields section
 3. Tap **Add Field**
-4. Enter a field name and value
+4. Type the field's name where it says **Field name**, and its content where it says **Value** — tap anywhere on either line to start typing
 5. Toggle the lock icon to mark a field as **protected** (the value is hidden by default and stored with encryption, just like passwords)
 
 Protected custom fields appear with bullet characters in the detail view. Tap the eye icon to reveal them.
