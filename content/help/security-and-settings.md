@@ -55,11 +55,17 @@ When you copy a password or other sensitive value, PanicVault automatically clea
 
 It only clears what PanicVault copied. If you copy something else yourself before the time is up — in another app, or in PanicVault, such as an entry's title with **Cmd+C** — that stays on the clipboard. Each new copy from PanicVault starts the countdown again.
 
+On iPhone and iPad, the clipboard is cleared on time even if PanicVault is in the background or closed — for example, while you paste the password in Safari, or after you swipe PanicVault away.
+
+On Mac, quitting PanicVault before the time is up clears the clipboard as it quits — again, only if it still holds what PanicVault copied.
+
 ## Universal Clipboard (Continuity)
 
 PanicVault can use Apple's Universal Clipboard (also called Continuity Copy & Paste) to share copied values between your Apple devices. When enabled, passwords and other values you copy on one device are available to paste on your other nearby devices signed in to the same Apple ID.
 
-You can toggle this on or off in **Settings**. When disabled, copied values stay on the local device only. This can be useful if you want to prevent sensitive data from being transmitted to other devices on your network.
+You can toggle this on or off in **Settings**. When disabled, values you copy on iPhone or iPad stay on that device only. This can be useful if you want to prevent sensitive data from being transmitted to other devices on your network. On a Mac, macOS decides whether the clipboard is shared: to keep copies on your Mac, turn off Handoff in **System Settings > General > AirDrop & Handoff**.
+
+Clipboard Auto-Clear clears the clipboard of the device you copied on. To keep copied passwords off your other devices altogether, turn Universal Clipboard off.
 
 ## Appearance
 

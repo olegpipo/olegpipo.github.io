@@ -78,9 +78,13 @@ Entries in the Recycle Bin cannot be duplicated. Move the entry out of the Recyc
 Deleted entries are moved to the Recycle Bin, not permanently erased. To delete an entry:
 
 - **iOS**: Swipe left on the entry in the list and tap Delete (or touch and hold it and tap Delete), or open the entry and choose Delete from the overflow menu
-- **Mac**: Right-click the entry and choose Delete, or use the menu
+- **Mac**: Right-click the entry and choose Delete, or select it and choose **Vault > Delete Entry** (**Cmd+Delete**). Either way PanicVault asks before moving the entry — or all the selected entries — to the Recycle Bin: click **Move to Recycle Bin** to go ahead, or **Cancel** to keep them
 
-To permanently delete entries, go to the Recycle Bin group and choose **Empty Recycle Bin**. This erases everything the Recycle Bin holds — including any groups another KeePass app moved there, and everything inside them — and cannot be undone.
+Deleting an entry that is already in the Recycle Bin — or in a group inside it — deletes it permanently. You delete it the same ways (in the Recycle Bin, right-click, touch and hold, and the entry's overflow menu say **Delete Permanently**), and PanicVault asks first: **Delete Permanently** erases the entry, with its history and any attachment no other entry uses, and cannot be undone; **Cancel** keeps it. If your selection holds entries both inside and outside the Recycle Bin, one confirmation says what happens to each: **Delete** moves the ones outside it to the Recycle Bin and permanently deletes the ones already there.
+
+To permanently delete everything at once, go to the Recycle Bin group and choose **Empty Recycle Bin**. This erases everything the Recycle Bin holds — including any groups another KeePass app moved there, and everything inside them — and cannot be undone.
+
+Either way, a permanent delete reaches your other devices and other KeePass apps: when a copy of the vault that still has the entry syncs, the entry is deleted there too instead of coming back — unless it was changed in that copy after you deleted it.
 
 {{< callout type="tip" >}}
 You can find the Recycle Bin in the group filter chips (iOS) or in the sidebar (Mac). It shows as "Trash" on iOS.

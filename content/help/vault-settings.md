@@ -53,6 +53,8 @@ These limits also decide how far back you can [restore an entry](/help/entries/#
 
 - **Recycle Bin Enabled** -- when on, deleted entries are moved to the Recycle Bin instead of being permanently deleted. When off, deletions are permanent.
 
+Deleting an entry that is already in the Recycle Bin always deletes it permanently, after you confirm (see [Deleting Entries](/help/entries/#deleting-entries)).
+
 ## Changing Your Master Password
 
 You can change your vault's master password from Database Settings:
